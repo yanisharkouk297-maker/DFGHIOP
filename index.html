@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wall Snack & Resto</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Background Slider -->
+    <div class="bg-slider">
+        <div class="slide" style="background-image: url('assets/img/bg1.jpg');"></div>
+        <div class="slide" style="background-image: url('assets/img/bg2.jpg');"></div>
+        <div class="slide" style="background-image: url('assets/img/bg3.jpg');"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="logo">
+            <!-- Using text as placeholder for logo based on image -->
+            <img src="https://placehold.co/150x50/000000/FF6600?text=The+Wall+Logo" alt="The Wall Snack & Resto Logo">
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="#home" class="active">ACCUEIL</a></li>
+                <li><a href="#menu">MENU</a></li>
+                <li><a href="https://www.instagram.com/thewallrestaurant_/" target="_blank">INSTAGRAM</a></li>
+                <li><a href="#about">À PROPOS</a></li>
+                <li><a href="#location">LOCALISATION</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+        <div class="header-cta">
+            <a href="#menu" class="btn btn-primary">VOIR LE MENU</a>
+        </div>
+        <div class="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero reveal">
+        <div class="hero-content">
+            <span class="subtitle">STREET FOOD MODERNE</span>
+            <h1>THE WALL SNACK & RESTO</h1>
+            <p>Le spot urbain pour burgers, tacos, pizzas et bien plus. Rapide, généreux, et fait pour commander
+                facilement.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">VOIR LE MENU</a>
+                <a href="https://wa.me/yournumber" class="btn btn-outline">COMMANDER WHATSAPP</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section reveal">
+        <div class="container">
+            <!-- Sticky Search Bar -->
+            <div class="search-container sticky-search">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="menuSearch" placeholder="Rechercher (ex: Smash, Pizza, Tacos...)"
+                    class="search-input">
+            </div>
+
+            <!-- Categories Navigation -->
+            <div class="categories">
+                <a href="#burgers" class="category-link">BURGERS</a>
+                <a href="#tacos" class="category-link">TACOS & BOWLS</a>
+                <a href="#sandwichs" class="category-link">SANDWICHS</a>
+                <a href="#pizzas" class="category-link">PIZZAS</a>
+                <a href="#grillades" class="category-link">SALADES & GRILLADES</a>
+                <a href="#sides" class="category-link">SIDES & DRINKS</a>
+            </div>
+
+            <!-- BURGERS -->
+            <div id="burgers" class="menu-category-wrapper">
+                <h3 class="category-title">🍔 NOS BURGERS <span class="category-note">(Menu +300 DA : Burger + Frites +
+                        Boisson)</span></h3>
+                <div class="menu-grid">
+                    <!-- Items -->
+                    <div class="menu-item-card" data-id="burger-smash">
+                        <div class="item-header">
+                            <h4>Smash</h4>
+                            <span class="price">350 DA</span>
+                        </div>
+                        <p>Cornichons, 50gr viande hachée, fromage, sauce smash</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-double-smash">
+                        <div class="item-header">
+                            <h4>Double Smash</h4>
+                            <span class="price">600 DA</span>
+                        </div>
+                        <p>Cornichons, 50gr viande hachée x2, fromage x2, sauce smash</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-triple-smash">
+                        <div class="item-header">
+                            <h4>Triple Smash</h4>
+                            <span class="price">800 DA</span>
+                        </div>
+                        <p>Cornichons, 50gr viande hachée x3, fromage x3, sauce smash</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-braise">
+                        <div class="item-header">
+                            <h4>Le Braisé (New)</h4>
+                            <span class="price">400 DA</span>
+                        </div>
+                        <p>Salade, tomate, 100gr poulet grillé, fromage, sauce tartare</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-croustyl">
+                        <div class="item-header">
+                            <h4>Croustyl</h4>
+                            <span class="price">450 DA</span>
+                        </div>
+                        <p>Salade, tomate, 100gr poulet pané, fromage, sauce à l’ail</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-classic">
+                        <div class="item-header">
+                            <h4>Classic</h4>
+                            <span class="price">500 DA</span>
+                        </div>
+                        <p>Salade, tomate, 100gr viande hachée, fromage, sauce fromagère</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-normand">
+                        <div class="item-header">
+                            <h4>Normand</h4>
+                            <span class="price">500 DA</span>
+                        </div>
+                        <p>Salade, 100gr viande hachée, camembert, sauce fromagère</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-radicale">
+                        <div class="item-header">
+                            <h4>Radicale</h4>
+                            <span class="price">550 DA</span>
+                        </div>
+                        <p>Salade, tomate, 100gr viande hachée, œuf, fromage, sauce fromagère</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-brooklyn">
+                        <div class="item-header">
+                            <h4>Brooklyn</h4>
+                            <span class="price">550 DA</span>
+                        </div>
+                        <p>Salade, tomate, 100gr viande hachée, oignons caramélisés, fromage</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-butcher">
+                        <div class="item-header">
+                            <h4>Butcher (New)</h4>
+                            <span class="price">600 DA</span>
+                        </div>
+                        <p>Salade, tomate, 100gr viande hachée, galette de PDT, fromage, sauce tartare</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-american">
+                        <div class="item-header">
+                            <h4>American</h4>
+                            <span class="price">600 DA</span>
+                        </div>
+                        <p>100gr steak haché, 50gr chiche kebab, fromage, sauce BBQ</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-mexicain">
+                        <div class="item-header">
+                            <h4>Mexicain</h4>
+                            <span class="price">600 DA</span>
+                        </div>
+                        <p>100gr steak haché, fromage, poivrons colorés, sauce BBQ piquante</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-mixte">
+                        <div class="item-header">
+                            <h4>Mixte</h4>
+                            <span class="price">700 DA</span>
+                        </div>
+                        <p>Steak haché, poulet pané, double fromage, sauce à l’ail</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="burger-big-city">
+                        <div class="item-header">
+                            <h4>Big City</h4>
+                            <span class="price">800 DA</span>
+                        </div>
+                        <p>200gr steak haché, double sauce fromagère</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TACOS & BOWLS -->
+            <div id="tacos" class="menu-category-wrapper">
+                <h3 class="category-title">🌯 TACOS & BOWLS <span class="category-note">(Garnis de frites et sauce
+                        fromagère)</span></h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card" data-id="tacos-m">
+                        <div class="item-header">
+                            <h4>Tacos M (1 Viande)</h4>
+                            <span class="price">600 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="tacos-l">
+                        <div class="item-header">
+                            <h4>Tacos L (2 Viandes)</h4>
+                            <span class="price">800 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="tacos-xl">
+                        <div class="item-header">
+                            <h4>Tacos XL (3 Viandes)</h4>
+                            <span class="price">1050 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="bowl-m">
+                        <div class="item-header">
+                            <h4>Bowls M (1 Viande)</h4>
+                            <span class="price">600 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="bowl-l">
+                        <div class="item-header">
+                            <h4>Bowls L (2 Viandes)</h4>
+                            <span class="price">800 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-info-box" style="margin-top: 20px; text-align: left;">
+                    <p><strong>Viandes au choix :</strong> Poulet Tikka, Tandoori, Tenders, Boursin, Merguez, Chiche
+                        Kebab, Viande Hachée</p>
+                    <p><strong>Suppléments :</strong> Cordon Bleu (+100 DA), Steak de bœuf (+200 DA)</p>
+                    <p><strong>Gratiné (Optionnel) :</strong> Camembert, Gruyère, Cheddar, Gouda (M +200 DA | L +300 DA
+                        | XL +400 DA)</p>
+                </div>
+            </div>
+
+            <!-- SANDWICHS -->
+            <div id="sandwichs" class="menu-category-wrapper">
+                <h3 class="category-title">🥖 NOS SANDWICHS <span class="category-note">(Pain Maison | Menu +300
+                        DA)</span></h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card" data-id="sand-quatro">
+                        <div class="item-header">
+                            <h4>Le Quatro</h4>
+                            <span class="price">450 DA</span>
+                        </div>
+                        <p>Gruyère, Cheddar, Camembert, Kiri</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="sand-boursin">
+                        <div class="item-header">
+                            <h4>Boursin</h4>
+                            <span class="price">450 DA</span>
+                        </div>
+                        <p>Salade, Tomate, Oignons, Escalope, Boursin, Sauce Wall</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="sand-tandoori">
+                        <div class="item-header">
+                            <h4>Tandoori</h4>
+                            <span class="price">450 DA</span>
+                        </div>
+                        <p>Salade, Tomate, Oignons, Chicken Tandoori, Sauce Wall</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="sand-tikka">
+                        <div class="item-header">
+                            <h4>Tikka</h4>
+                            <span class="price">450 DA</span>
+                        </div>
+                        <p>Salade, Tomate, Oignons, Chicken Tikka, Sauce Wall</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="sand-tenders">
+                        <div class="item-header">
+                            <h4>Tenders</h4>
+                            <span class="price">500 DA</span>
+                        </div>
+                        <p>Salade, Tomate, Oignons, Poulet Pané, Sauce Wall</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="sand-toscan">
+                        <div class="item-header">
+                            <h4>Toscan</h4>
+                            <span class="price">550 DA</span>
+                        </div>
+                        <p>Salade, Tomate, Oignons, Steak haché (120g), Sauce Wall</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="sand-kebab">
+                        <div class="item-header">
+                            <h4>Chiche Kebab</h4>
+                            <span class="price">550 DA</span>
+                        </div>
+                        <p>Salade, Tomate, Oignons, Double Chiche Kebab, Sauce Wall</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="sand-chicken-cheese">
+                        <div class="item-header">
+                            <h4>Chicken Cheese</h4>
+                            <span class="price">600 DA</span>
+                        </div>
+                        <p>Poulet Grillé, Cheddar, Champignons frais, Oignons Caramélisés</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card" data-id="sand-buffalo">
+                        <div class="item-header">
+                            <h4>Buffalo</h4>
+                            <span class="price">600 DA</span>
+                        </div>
+                        <p>Salade, Tomate, Oignons, Steak haché (120g), Œuf, Sauce Wall</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PIZZAS -->
+            <div id="pizzas" class="menu-category-wrapper">
+                <h3 class="category-title">🍕 NOS PIZZAS <span class="category-note">(Bordure fromage : M +250 DA | L
+                        +500 DA)</span></h3>
+
+                <h4 class="subcategory-title">BASE SAUCE TOMATE</h4>
+                <div class="menu-grid">
+                    <div class="menu-item-card" data-id="pizza-classica">
+                        <div class="item-header">
+                            <h4>Classica</h4>
+                            <span class="price">500 / 1100 DA</span>
+                        </div>
+                        <p>Tomate, Mozzarella, Origan, Olives</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="pizza-vege">
+                        <div class="item-header">
+                            <h4>Végétarienne</h4>
+                            <span class="price">700 / 1400 DA</span>
+                        </div>
+                        <p>Classica + Champignons, Légumes Grillés</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="pizza-reine">
+                        <div class="item-header">
+                            <h4>Reine</h4>
+                            <span class="price">850 / 1700 DA</span>
+                        </div>
+                        <p>Classica + Poulet Fumé, Champignons</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="subcategory-title" style="margin-top: 30px;">BASE CRÈME FRAÎCHE</h4>
+                <div class="menu-grid">
+                    <div class="menu-item-card" data-id="pizza-venezia">
+                        <div class="item-header">
+                            <h4>Venezia</h4>
+                            <span class="price">850 / 1700 DA</span>
+                        </div>
+                        <p>Poulet, Oignons</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="pizza-chevre">
+                        <div class="item-header">
+                            <h4>Chèvre Miel</h4>
+                            <span class="price">950 / 1900 DA</span>
+                        </div>
+                        <p>Chèvre, Miel</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SALADES, PATES, GRILLADES -->
+            <div id="grillades" class="menu-category-wrapper">
+                <h3 class="category-title">🥗 SALADES, PÂTES & GRILLADES</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card" data-id="salade-nature">
+                        <div class="item-header">
+                            <h4>Salade Nature</h4>
+                            <span class="price">400 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="salade-cesar">
+                        <div class="item-header">
+                            <h4>Salade César</h4>
+                            <span class="price">800 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="salade-cocktail">
+                        <div class="item-header">
+                            <h4>Cocktail Saumon/Surimi</h4>
+                            <span class="price">1100 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="pates">
+                        <div class="item-header">
+                            <h4>Pâtes</h4>
+                            <span class="price">900 - 1700 DA</span>
+                        </div>
+                        <p>Tagliatelle, Penne, Spaghetti (Sauces au choix)</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="grill-pilon">
+                        <div class="item-header">
+                            <h4>Pilon de Poulet</h4>
+                            <span class="price">1200 DA</span>
+                        </div>
+                        <p>2 accompagnements inclus</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="grill-milanaise">
+                        <div class="item-header">
+                            <h4>Milanaise</h4>
+                            <span class="price">1400 DA</span>
+                        </div>
+                        <p>2 accompagnements inclus</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="grill-entrecote">
+                        <div class="item-header">
+                            <h4>Entrecôte</h4>
+                            <span class="price">1800 DA</span>
+                        </div>
+                        <p>2 accompagnements inclus</p>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIDES & DRINKS -->
+            <div id="sides" class="menu-category-wrapper">
+                <h3 class="category-title">🍟 ACCOMPAGNEMENTS & BOISSONS</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card" data-id="side-frites">
+                        <div class="item-header">
+                            <h4>Frites</h4>
+                            <span class="price">200 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="side-frites-fromage">
+                        <div class="item-header">
+                            <h4>Frites Sauce Fromagère</h4>
+                            <span class="price">300 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="side-tenders">
+                        <div class="item-header">
+                            <h4>Tenders (3/6/9)</h4>
+                            <span class="price">350 / 600 / 900 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="drink-eau">
+                        <div class="item-header">
+                            <h4>Eau</h4>
+                            <span class="price">50 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="drink-canette">
+                        <div class="item-header">
+                            <h4>Canette</h4>
+                            <span class="price">100 - 150 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="drink-jus">
+                        <div class="item-header">
+                            <h4>Jus Nature</h4>
+                            <span class="price">450 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item-card" data-id="drink-milkshake">
+                        <div class="item-header">
+                            <h4>Milkshake / Smoothie</h4>
+                            <span class="price">500 DA</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn minus" onclick="updateQty(this, -1)">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section reveal">
+        <div class="container about-container">
+            <div class="about-image">
+                <img src="assets/the_wall_burger.jpg" alt="Notre Histoire - The Wall Burger">
+                <!-- Using a colored box accent as seen in some designs if needed, for now just image -->
+                <div class="accent-box"></div>
+            </div>
+            <div class="about-content">
+                <h2 class="section-title">THE WALL BÂTIMENT</h2>
+                <div class="title-underline"></div>
+                <h3 class="about-subtitle">GOURMAND, RAPIDE, URBAIN</h3>
+                <p>The Wall Snack & Resto propose une cuisine street-food généreuse avec des recettes modernes, des
+                    ingrédients soignés et un service rapide.</p>
+                <p>Burgers, tacos, bowls, pizzas, grillades et accompagnements : tout est pensé pour une commande
+                    simple, claire et efficace.</p>
+                <a href="#menu" class="btn btn-primary">DÉCOUVRIR LE MENU</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="location-section reveal">
+        <div class="container">
+            <h2 class="section-title center">LOCALISATION</h2>
+            <div class="title-underline center"></div>
+
+            <div class="location-content">
+                <div class="map-container">
+                    <!-- Google Map Embed Placeholder or Iframe -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3197.669896068694!2d3.013534376558113!3d36.72935597161676!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb1d766795801%3A0x6bba3c2420f865f9!2sThe%20Wall%20Restaurant!5e0!3m2!1sen!2sdz!4v1700000000000!5m2!1sen!2sdz"
+                        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="location-info">
+                    <h3 class="location-title">THE WALL SNACK & RESTO</h3>
+                    <p class="location-desc">Retrouvez-nous à Dely Ibrahim, Alger. Service rapide et ambiance
+                        street-food.</p>
+
+                    <div class="info-item">
+                        <span class="info-label">ADRESSE :</span>
+                        <span class="info-val">Dely Ibrahim, Alger</span>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/GZ9JBhTDRnK8NNCu7" target="_blank" class="btn btn-primary"
+                        style="margin-top: 15px;">ITINÉRAIRE</a>
+
+                    <div class="info-item">
+                        <span class="info-label">HORAIRES :</span>
+                        <span class="info-val">Tous les jours : 12h00 – 00h00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section reveal">
+        <div class="container">
+            <h2 class="section-title center">CONTACT</h2>
+            <div class="title-underline center"></div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3 class="about-subtitle">NOUS CONTACTER</h3>
+                    <p style="margin-bottom: 30px; color: #999;">Commandes rapides par téléphone ou WhatsApp. Réponse
+                        directe via Facebook et Instagram.</p>
+
+                    <span class="info-label">TÉLÉPHONE :</span>
+                    <a href="tel:0555219684" class="contact-phone">0555 21 96 84</a>
+
+                    <span class="info-label">RÉSEAUX :</span>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/thewallsnack/?ref=NONE_xav_ig_profile_page_web#"
+                            target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/213555219684" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+
+                    <span class="info-label">ADRESSE :</span>
+                    <p class="info-val">Dely Ibrahim, Alger</p>
+                </div>
+
+                <div class="contact-form-container">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Votre nom">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Votre email">
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Votre message"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn">ENVOYER</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 The Wall Snack & Resto. Tous droits réservés.</p>
+    </footer>
+
+    <!-- Floating Cart Button -->
+    <div class="floating-cart">
+        <div class="cart-icon">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
